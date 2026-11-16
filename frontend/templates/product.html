@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import media, icon %}
+{% from "_macros.html" import media, icon, shelf as shelf_block %}
 {% block title %}{{ p.name }}{% endblock %}
 {% block content %}
 <nav class="crumbs small"><a href="{{ url_for('products') }}">Sản phẩm</a> › <a href="{{ url_for('products', group=p.group) }}">{{ p.group_vi }}</a> › {{ p.name }}</nav>
@@ -34,4 +34,5 @@
     <p class="small muted">Mã sản phẩm: {{ p.article_id }}</p>
   </div>
 </div>
+{% for sh in rec_shelves %}{{ shelf_block(sh, 'product') }}{% endfor %}
 {% endblock %}

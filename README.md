@@ -8,7 +8,7 @@
 | Cold-start | khách chưa có lịch sử mua | Bán chạy 7 ngày (`PopularityModel`) | Bán chạy 7 ngày qua |
 | Buy again (mua lại) | khách đã có lịch sử | `CategoryRepurchaseModel` | Mua lại món quen |
 | Because you bought (khám phá) | khách đã có lịch sử | Blend `CategoryPopularity` + `ItemCF` | Có thể bạn sẽ thích |
-| Mua kèm | giỏ hàng | `ItemCF` (lấy từ Orchestrator) | Thường được mua kèm |
+| Mua kèm | trang sản phẩm, giỏ hàng | `ItemCF` (lấy từ Orchestrator) | Thường được mua kèm |
 
 ## Cấu trúc thư mục
 
@@ -164,6 +164,8 @@ Nút **Đặt lại demo** xoá các đơn đã đặt của khách mẫu và t�
 
 - **Tìm kiếm** (ô trên header): gõ tiếng Việt có dấu hoặc không dấu, nhiều từ cùng lúc, ví dụ `áo thun trắng`,
   `quan jean`, `chân váy đen`.
+- **Trang sản phẩm**: bên dưới có kệ **"Thường được mua kèm"** (cùng mô hình ItemCF với kệ ở giỏ hàng),
+  gợi ý các món khác loại mà khách mua sản phẩm này hay mua cùng.
 - **Danh mục**: menu trên header hoặc trang "Tất cả", lọc theo nhóm hàng, sắp xếp theo bán chạy hoặc giá.
 - **Đăng ký / Đăng nhập**: tài khoản mới bắt đầu ở tình huống khách mới. Đăng nhập lại sau đó vẫn giữ lịch sử mua trên web.
 - **Lý do gợi ý**: mỗi thẻ sản phẩm được gợi ý có một dòng giải thích, ví dụ "Vì bạn đã mua …",

@@ -303,8 +303,11 @@ def create_app(recommender=None, catalog: Catalog | None = None, runtime_dir: Pa
         if u:
             bought = (sum(1 for h in catalog.history(u.get("customer_id")) if h["article_id"] == article_id)
                       + web_purchases(u).count(article_id))
+        # Kệ mua kèm dưới sản phẩm: cùng cơ chế với giỏ hàng (ItemCF), coi sản phẩm đang xem như một giỏ một món
+        rec_shelves = cart_shelves([article_id])
         return render_template("product.html", p=p, bought=bought, surface=request.args.get("surface", ""),
-                               shelf=request.args.get("shelf", ""), position=request.args.get("position", ""))
+                               shelf=request.args.get("shelf", ""), position=request.args.get("position", ""),
+                               rec_shelves=rec_shelves)
 
     @app.get("/info/<slug>")
     def info(slug):

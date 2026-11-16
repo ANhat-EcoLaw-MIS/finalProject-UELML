@@ -304,3 +304,22 @@ def test_real_app_end_to_end(real, tmp_path):
     assert j["scenario"] == "light" and SHELF_REPEAT in [s["key"] for s in j["shelves"]]
     out = app.config["STORE"].export_web_transactions(mark=False)
     assert len(out) == 1 and out["customer_id"].iloc[0] >= 1_000_000 and str(out["t_dat"].iloc[0].date()) >= "2020-09-23"
+
+
+# ------------------------------------------------------------------ mua kèm ở trang sản phẩm
+def test_product_page_cross_sell_uses_cart_recommender():
+    _, c, rec = make()
+    html = c.get(f"/product/{IDS[0]}").get_data(as_text=True)
+    assert "Thường được mua kèm" in html
+    assert rec.calls[-1] == ("cart", (IDS[0],))          # sản phẩm đang xem = giỏ một món
+    assert f"/product/{IDS[3]}" in html                    # món gợi ý được hiển thị
+    assert "surface=product" in html                       # click từ kệ ghi nguồn là trang sản phẩm
+
+
+def test_product_page_survives_broken_recommender():
+    class Broken(Fake):
+        def recommend_for_cart(self, article_ids, k=6):
+            raise RuntimeError("backend down")
+    _, c, _ = make(Broken())
+    r = c.get(f"/product/{IDS[0]}")
+    assert r.status_code == 200 and "Thêm vào giỏ" in r.get_data(as_text=True)
